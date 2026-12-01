@@ -24,9 +24,9 @@ const SITE = {
     cv: "cv.pdf",
     photo: "images/soukayna&.jpeg",          // ← change ta photo ici
     favicon: "images/logo.jpg",
-    availability: "Recherche un stage PFE de 6 mois · dès janvier 2027",
+    availability: "Recherche un stage PFE de 6 mois · à partir de février 2027",
     headline: "Je conçois des **agents IA**, des **assistants conversationnels** et des systèmes de **traitement documentaire**.",   // **mot** = mot en couleur
-    contactText: "Je recherche un stage PFE de 6 mois à partir de janvier 2027. Une question, une opportunité, un projet ? Écrivez-moi, je réponds avec plaisir.",
+    contactText: "Je recherche un stage PFE de 6 mois à partir de février 2027. Une question, une opportunité, un projet ? Écrivez-moi, je réponds avec plaisir.",
     intro: "Étudiante ingénieure en IA à l'ENIAD, je construis des solutions de bout en bout (données, modèles, API, interface) avec des résultats que l'on peut mesurer.",
     about: [
       "Je suis étudiante en cycle ingénieur d'État en Intelligence Artificielle à l'ENIAD (2024 – 2027). Mon terrain de jeu : les agents autonomes, les assistants conversationnels, le RAG et le traitement automatique de documents.",

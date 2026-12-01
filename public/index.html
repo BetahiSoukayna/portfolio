@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Soukayna Betahi | Ingénieure IA</title>
+  <meta name="description" content="Portfolio de Soukayna Betahi, étudiante ingénieure en IA : agents IA, RAG, Document AI et applications intelligentes.">
+  <meta name="theme-color" content="#0b0c12">
+  <link rel="icon" href="images/logo.jpg" id="favicon">
+
+  <!-- Polices (si elles ne se chargent pas, le site utilise les polices du système) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Applique le thème avant l'affichage (évite le flash)
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <!-- ░░ NAVIGATION ░░ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Accueil">
+      <span class="brand-mark" id="brandMark">SB</span>
+      <span class="brand-name" id="brandName">Soukayna Betahi</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+      <a href="#about">À propos</a>
+      <a href="#projects">Projets</a>
+      <a href="#activities">Activités</a>
+      <a href="#skills">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Changer le thème"></button>
+      <a class="btn btn-small btn-ghost hide-sm" id="cvBtnNav" href="cv.pdf" download>CV</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ░░ HERO ░░ -->
+    <section class="hero" id="top">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="badge"><span class="pulse"></span><span id="availability"></span></p>
+          <p class="eyebrow mono" id="heroRole"></p>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <p class="lead" id="heroIntro"></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">Voir mes projets <span class="arrow" aria-hidden="true">→</span></a>
+            <button class="btn btn-ghost" type="button" id="openChatHero"><span id="chatIconHero"></span> Discuter avec mon assistant</button>
+            <a class="btn btn-link" id="cvBtnHero" href="cv.pdf" download>Télécharger mon CV</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="portrait">
+            <div class="portrait-ring"></div>
+            <img id="heroPhoto" src="images/Ophoto.jpg" alt="Soukayna Betahi" width="480" height="560">
+            <div class="chip chip-a mono">RAG</div>
+            <div class="chip chip-b mono">LangGraph</div>
+            <div class="chip chip-c mono">Document AI</div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <!-- ░░ BANDEAU DE TECHNOLOGIES ░░ -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- ░░ À PROPOS ░░ -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow mono">01 — À propos</p>
+          <h2>De l'idée au produit qui fonctionne.</h2>
+        </header>
+        <div class="about-grid">
+          <div class="about-text reveal" id="aboutText"></div>
+          <div class="focus reveal" id="focus"></div>
+        </div>
+
+        <div class="journey">
+          <div class="reveal">
+            <h3 class="sub">Parcours</h3>
+            <ol class="timeline" id="timeline"></ol>
+          </div>
+          <div class="reveal">
+            <h3 class="sub">Formation</h3>
+            <ol class="timeline timeline-edu" id="education"></ol>
+            <h3 class="sub sub-space">Langues</h3>
+            <ul class="lang-list" id="languages"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ PROJETS ░░ -->
+    <section class="section section-alt" id="projects">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow mono">02 — Projets</p>
+          <h2>Ce que j'ai construit.</h2>
+          <p class="section-sub">Cliquez sur un projet pour voir comment il fonctionne : contexte, étapes, technologies et résultats.</p>
+        </header>
+        <div class="grid projects" id="projectGrid"></div>
+
+        <h3 class="sub sub-space reveal">Autres travaux</h3>
+        <div class="grid others reveal" id="otherWorks"></div>
+      </div>
+    </section>
+
+    <!-- ░░ ACTIVITÉS ░░ -->
+    <section class="section" id="activities">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow mono">03 — Activités</p>
+          <h2>Hackathons, événements, engagement.</h2>
+          <p class="section-sub">Au-delà du code : organiser, représenter, apprendre en équipe.</p>
+        </header>
+        <div class="filters reveal" id="activityFilters" role="tablist" aria-label="Filtrer les activités"></div>
+        <div class="grid activities" id="activityGrid"></div>
+      </div>
+    </section>
+
+    <!-- ░░ COMPÉTENCES ░░ -->
+    <section class="section section-alt" id="skills">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow mono">04 — Compétences</p>
+          <h2>Ma boîte à outils.</h2>
+        </header>
+        <div class="skills-grid" id="skillsGrid"></div>
+        <p class="interests reveal" id="interests"></p>
+      </div>
+    </section>
+
+    <!-- ░░ CONTACT ░░ -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <p class="eyebrow mono">05 — Contact</p>
+          <h2 id="contactTitle">Travaillons ensemble.</h2>
+          <p class="lead" id="contactText"></p>
+          <div class="contact-links" id="contactLinks"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <span id="footerText"></span>
+      <a href="#top" class="mono">Haut de page ↑</a>
+    </div>
+  </footer>
+
+  <!-- ░░ FICHE DÉTAILLÉE (projet / activité) ░░ -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button class="icon-btn modal-close" type="button" data-close aria-label="Fermer" id="modalClose"></button>
+      <div class="modal-body" id="modalBody"></div>
+    </article>
+  </div>
+
+  <!-- ░░ MINI CHAT ░░ -->
+  <button class="chat-fab" id="chatFab" type="button" aria-label="Ouvrir l'assistant IA" aria-expanded="false">
+    <span class="chat-fab-icon" id="chatFabIcon"></span>
+    <span class="chat-fab-label">Posez-moi une question</span>
+  </button>
+  <section class="chat" id="chat" aria-label="Assistant IA" hidden>
+    <header class="chat-head">
+      <div class="chat-avatar" id="chatAvatar">SB</div>
+      <div class="chat-title">
+        <strong id="chatTitle"></strong>
+        <span id="chatSubtitle"></span>
+      </div>
+      <button class="icon-btn" type="button" id="chatClose" aria-label="Fermer le chat"></button>
+    </header>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="chat-suggest" id="chatSuggest"></div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <input id="chatInput" type="text" maxlength="500" placeholder="Écrivez votre question…" aria-label="Votre question">
+      <button class="chat-send" type="submit" id="chatSend" aria-label="Envoyer"></button>
+    </form>
+  </section>
+
+  <noscript><p style="padding:2rem;text-align:center">Ce portfolio nécessite JavaScript pour s'afficher.</p></noscript>
+
+  <script src="content.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

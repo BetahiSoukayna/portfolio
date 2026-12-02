@@ -528,7 +528,7 @@ const SITE = {
 
   languages: [
     { name: "Français", level: "C1" },
-    { name: "Anglais", level: "B2+" },
+    { name: "Anglais", level: "B1+" },
     { name: "Arabe", level: "Langue maternelle" }
   ],
   interests: "Applications web et mobiles intelligentes, UX/UI adaptative pour l'IA, veille sur l'IA générative, hackathons, projets open source."
